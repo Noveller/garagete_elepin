@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home3/garagete/public_html/
+    - /bin/cp -R assets hunter maha ro "$DEPLOYPATH"
+    - /bin/cp ceegos.html hunter.html index.html maha.html robots.txt sitemap.xml "$DEPLOYPATH"
