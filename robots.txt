@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://garagetech.md/sitemap.xml

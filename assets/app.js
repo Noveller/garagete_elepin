@@ -1,0 +1,198 @@
+// GarageTech Moldova landing page settings
+// Replace these values with your real contacts.
+const SITE_CONFIG = window.GT_CONFIG || {whatsappNumber:"",phoneDisplay:"",phoneHref:"",email:"",eurToMdl:20};
+
+const i18n = {
+  ru: {
+    whatsappLeadTitle: "Заявка с сайта GarageTech Moldova",
+    roiPaybackMonths: "мес.",
+    roiApprox: "≈",
+    formFallbackName: "Не указано",
+    formFallbackCity: "Не указан",
+    formFallbackMessage: "Без комментария"
+  },
+  ro: {
+    whatsappLeadTitle: "Cerere de pe site-ul GarageTech Moldova",
+    roiPaybackMonths: "luni",
+    roiApprox: "≈",
+    formFallbackName: "Nu este indicat",
+    formFallbackCity: "Nu este indicat",
+    formFallbackMessage: "Fără comentariu"
+  }
+};
+
+let currentLang = "ru";
+
+const formatMdl = (value) => new Intl.NumberFormat(currentLang === "ro" ? "ro-MD" : "ru-MD", { maximumFractionDigits: 0 }).format(value) + " MDL";
+
+function setContacts() {
+  const phoneLink = document.getElementById("phoneLink");
+  const mailLink = document.getElementById("mailLink");
+  const whatsappQuick = document.getElementById("whatsappQuick");
+
+  if (phoneLink) {
+    phoneLink.hidden = !SITE_CONFIG.phoneHref;
+    phoneLink.textContent = SITE_CONFIG.phoneDisplay;
+    phoneLink.href = `tel:${SITE_CONFIG.phoneHref}`;
+  }
+  if (mailLink) {
+    mailLink.hidden = !SITE_CONFIG.email;
+    mailLink.textContent = SITE_CONFIG.email;
+    mailLink.href = `mailto:${SITE_CONFIG.email}`;
+  }
+  if (whatsappQuick) {
+    whatsappQuick.hidden = !/^373\d{8}$/.test(SITE_CONFIG.whatsappNumber);
+    whatsappQuick.href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(i18n[currentLang].whatsappLeadTitle)}`;
+  }
+}
+
+function updateLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-ru][data-ro]").forEach((el) => {
+    const value = el.dataset[lang];
+    if (value) el.textContent = value;
+  });
+  document.querySelectorAll("[data-placeholder-ru][data-placeholder-ro]").forEach((el) => {
+    const value = el.dataset[`placeholder${lang.charAt(0).toUpperCase() + lang.slice(1)}`];
+    if (value) el.placeholder = value;
+  });
+  document.querySelectorAll("select option[data-ru][data-ro]").forEach((option) => {
+    option.textContent = option.dataset[lang];
+  });
+  const toggle = document.querySelector(".lang-toggle");
+  if (toggle) {
+    toggle.dataset.lang = lang;
+    toggle.textContent = lang === "ru" ? "RO" : "RU";
+  }
+  setContacts();
+  calculateRoi();
+}
+
+function calculateRoi() {
+  const carsPerDay = Number(document.getElementById("carsPerDay")?.value || 0);
+  const avgTicket = Number(document.getElementById("avgTicket")?.value || 0);
+  const workDays = Number(document.getElementById("workDays")?.value || 0);
+  const equipmentCostEur = Number(document.getElementById("equipmentCost")?.value || 0);
+  const monthlyRevenue = carsPerDay * avgTicket * workDays;
+  const equipmentCostMdl = equipmentCostEur * SITE_CONFIG.eurToMdl;
+  const margin = Number(document.getElementById("profitMargin")?.value || 0) / 100;
+  const monthlyProfit = monthlyRevenue * margin;
+  const valid = [...document.querySelectorAll("#roiForm input")].every(el => el.checkValidity());
+  const payback = valid && monthlyProfit > 0 ? equipmentCostMdl / monthlyProfit : null;
+  const profitEl = document.getElementById("monthlyProfit");
+  if (profitEl) profitEl.textContent = valid ? formatMdl(monthlyProfit) : "—";
+
+  const monthlyEl = document.getElementById("monthlyRevenue");
+  const paybackEl = document.getElementById("payback");
+  if (monthlyEl) monthlyEl.textContent = valid ? formatMdl(monthlyRevenue) : "—";
+  if (paybackEl) paybackEl.textContent = payback === null ? "—" : `${i18n[currentLang].roiApprox} ${payback.toFixed(1)} ${i18n[currentLang].roiPaybackMonths}`;
+}
+
+function initTabs() {
+  const buttons = document.querySelectorAll(".tab-button");
+  const panels = document.querySelectorAll(".tab-panel");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      buttons.forEach((btn) => btn.classList.remove("active"));
+      panels.forEach((panel) => panel.classList.remove("active"));
+      button.classList.add("active");
+      document.getElementById(`panel-${button.dataset.target}`)?.classList.add("active");
+    });
+  });
+}
+
+function initLeadForm() {
+  const form = document.getElementById("leadForm");
+  if (!form) return;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = data.get("name") || i18n[currentLang].formFallbackName;
+    const phone = data.get("phone") || "";
+    const city = data.get("city") || i18n[currentLang].formFallbackCity;
+    const need = data.get("need") || "";
+    const message = data.get("message") || i18n[currentLang].formFallbackMessage;
+
+    const text = `${i18n[currentLang].whatsappLeadTitle}\n\nИмя / Nume: ${name}\nТелефон / Telefon: ${phone}\nГород / Oraș: ${city}\nИнтерес / Interes: ${need}\nКомментарий / Comentariu: ${message}`;
+    const status = document.getElementById("leadStatus");
+    if (!/^373\d{8}$/.test(SITE_CONFIG.whatsappNumber)) {
+      if (status) status.textContent = currentLang === "ro" ? "Contactul WhatsApp nu este încă configurat. Cererea nu a fost trimisă." : "WhatsApp ещё не настроен. Заявка не отправлена.";
+      return;
+    }
+    if (status) status.textContent = currentLang === "ro" ? "Confirmați trimiterea în WhatsApp." : "Подтвердите отправку в WhatsApp.";
+    window.open(`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  });
+}
+
+function initNavigation() {
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".main-nav");
+  if (!toggle || !nav) return;
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    document.body.classList.toggle("nav-open", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      document.body.classList.remove("nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+function initReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { items.forEach(el=>el.classList.add("visible")); return; }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach((item) => observer.observe(item));
+}
+
+function initLanguageToggle() {
+  const toggle = document.querySelector(".lang-toggle");
+  if (!toggle || toggle.tagName === "A") return;
+  toggle.addEventListener("click", () => {
+    updateLanguage(currentLang === "ru" ? "ro" : "ru");
+    try { localStorage.setItem("garagetech-language", currentLang); } catch {}
+  });
+  try {
+    if (localStorage.getItem("garagetech-language") === "ro") updateLanguage("ro");
+  } catch {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  currentLang = document.documentElement.lang === "ro" ? "ro" : "ru";
+  setContacts();
+  initNavigation();
+  initTabs();
+  initLeadForm();
+  initReveal();
+  initLanguageToggle();
+  const params = new URLSearchParams(window.location.search);
+  const requestedModel = params.get("model");
+  const allowedBrands = ["Hunter", "MAHA"];
+  const brand = params.get("brand");
+  const requestedBrand = allowedBrands.includes(brand) ? brand : "Ceegos";
+  const message = document.querySelector("#leadForm textarea[name='message']");
+  if (requestedModel && message && !message.value) {
+    message.value = `${requestedBrand} — ${requestedModel.slice(0, 180)}`;
+    const brandOption = document.querySelector(`#leadForm option[data-brand="${requestedBrand}"]`);
+    if (brandOption) brandOption.selected = true;
+  }
+  ["carsPerDay", "avgTicket", "workDays", "equipmentCost", "profitMargin"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("input", calculateRoi);
+  });
+  document.getElementById("roiForm")?.addEventListener("submit", e=>e.preventDefault());
+  calculateRoi();
+});
+
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("a.lang-toggle").forEach(a=>{const u=new URL(a.href,location.href);u.search=location.search;u.hash=location.hash;a.href=u.href;});});

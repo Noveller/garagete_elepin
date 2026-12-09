@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Каталог оборудования Hunter для автосервисов в Молдове. Echipamente Hunter pentru service-uri auto din Moldova." name="description"/>
+<title>Каталог Hunter | GarageTech Moldova</title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<style>:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --ink: #121826;
+  --muted: #697386;
+  --dark: #0d1321;
+  --dark-2: #121a2c;
+  --line: rgba(18, 24, 38, .1);
+  --primary: #f7b731;
+  --primary-2: #ffd166;
+  --accent: #1a73e8;
+  --success: #35c27c;
+  --shadow: 0 22px 70px rgba(14, 22, 38, .12);
+  --radius: 26px;
+  --radius-sm: 16px;
+  --container: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+body.nav-open { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+.container { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(13, 19, 33, .88);
+  backdrop-filter: blur(18px);
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 78px; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: grid; place-items: center;
+  color: #111827; font-weight: 900; letter-spacing: -.06em;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  box-shadow: 0 12px 30px rgba(247, 183, 49, .28);
+}
+.brand-text { display: grid; line-height: 1.05; }
+.brand-text strong { font-size: 1.05rem; }
+.brand-text small { color: rgba(255,255,255,.68); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; }
+.main-nav { display: flex; align-items: center; gap: 20px; font-size: .94rem; font-weight: 650; }
+.main-nav a { color: rgba(255,255,255,.82); transition: color .2s ease; }
+.main-nav a:hover { color: #fff; }
+.nav-cta { padding: 11px 16px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+.lang-toggle {
+  border: 1px solid rgba(255,255,255,.18); background: transparent; color: #fff;
+  width: 42px; height: 42px; border-radius: 999px; cursor: pointer; font-weight: 800;
+}
+.nav-toggle { display: none; width: 44px; height: 44px; border: 0; background: transparent; padding: 8px; }
+.nav-toggle span { display: block; height: 2px; background: #fff; margin: 7px 0; border-radius: 99px; transition: .25s ease; }
+
+.hero { background: radial-gradient(circle at 70% 20%, rgba(247,183,49,.18), transparent 36%), linear-gradient(135deg, #0d1321 0%, #111b31 56%, #1b2741 100%); color: #fff; padding: 88px 0 72px; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr); gap: 48px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #f7b731; font-weight: 850; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; margin-bottom: 14px; }
+h1, h2, h3 { line-height: 1.08; margin: 0; letter-spacing: -.04em; }
+h1 { font-size: clamp(2.6rem, 6vw, 5.6rem); max-width: 920px; }
+h2 { font-size: clamp(2rem, 4vw, 3.35rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0; color: var(--muted); }
+.hero p { color: rgba(255,255,255,.76); }
+.hero-lead { font-size: clamp(1.06rem, 2vw, 1.28rem); margin: 24px 0 34px; max-width: 780px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 850; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #111827; box-shadow: 0 18px 38px rgba(247,183,49,.24); }
+.btn-secondary { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.16); }
+.full { width: 100%; }
+.trust-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.trust-row span { padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.82); font-weight: 700; font-size: .9rem; }
+.hero-panel { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.13); border-radius: 34px; padding: 22px; box-shadow: 0 30px 100px rgba(0,0,0,.28); backdrop-filter: blur(18px); }
+.panel-top { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.78); font-weight: 750; margin-bottom: 16px; }
+.status-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--success); box-shadow: 0 0 0 8px rgba(53,194,124,.12); }
+.metric-card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 18px; min-height: 126px; display: flex; flex-direction: column; justify-content: space-between; }
+.metric-card.large { min-height: 190px; background: linear-gradient(135deg, rgba(247,183,49,.22), rgba(255,255,255,.1)); }
+.metric-card strong { font-size: 1.9rem; letter-spacing: -.04em; }
+.metric-card b { font-size: 1.5rem; }
+.metric-card span, .metric-card p { color: rgba(255,255,255,.72); }
+.mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 14px; }
+
+.section { padding: 92px 0; }
+.section-heading { max-width: 780px; margin-bottom: 34px; }
+.section-heading p { font-size: 1.07rem; margin-top: 16px; }
+.intro-strip { padding: 36px 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+.strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.strip-grid strong { display: block; font-size: 1.1rem; margin-bottom: 6px; }
+.cards, .equipment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+.equipment-card { min-height: 300px; display: flex; flex-direction: column; }
+.card-icon { width: 58px; height: 58px; display: grid; place-items: center; background: #f1f4fa; border-radius: 18px; font-size: 1.65rem; margin-bottom: 26px; }
+.equipment-card p { margin: 12px 0 22px; }
+.equipment-card span { margin-top: auto; font-weight: 900; color: var(--accent); }
+
+.dark-section { background: var(--dark); color: #fff; }
+.dark-section p { color: rgba(255,255,255,.7); }
+.brand-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.brand-card { min-height: 300px; border-radius: 30px; padding: 28px; border: 1px solid rgba(255,255,255,.12); background: var(--dark-2); position: relative; overflow: hidden; }
+.brand-card::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 999px; right: -76px; bottom: -96px; opacity: .22; background: var(--primary); }
+.brand-card.hunter::after { background: #f7b731; }
+.brand-card.maha::after { background: #e74c3c; }
+.brand-card.ceegos::after { background: #1a73e8; }
+.brand-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 82px; }
+.brand-head strong { font-size: 2rem; letter-spacing: -.05em; }
+.brand-head span { padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.76); font-weight: 800; font-size: .86rem; }
+.brand-card p { position: relative; z-index: 1; font-size: 1.02rem; }
+
+.solution-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.tab-button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 12px 16px; cursor: pointer; font-weight: 850; }
+.tab-button.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+.tab-panels { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden; }
+.tab-panel { display: none; padding: 34px; }
+.tab-panel.active { display: block; }
+.tab-panel p { margin: 14px 0 18px; max-width: 820px; }
+ul { margin: 0; padding-left: 20px; color: var(--muted); }
+li { margin: 8px 0; }
+
+.roi-section { background: #eef2f8; }
+.roi-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 42px; align-items: start; }
+.roi-card, .lead-form { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 28px; display: grid; gap: 16px; }
+label { display: grid; gap: 8px; font-weight: 800; color: var(--ink); }
+input, select, textarea { width: 100%; border: 1px solid var(--line); background: #f8fafc; border-radius: 14px; padding: 14px 15px; color: var(--ink); outline: none; transition: border .2s ease, box-shadow .2s ease; }
+input:focus, select:focus, textarea:focus { border-color: rgba(26,115,232,.5); box-shadow: 0 0 0 4px rgba(26,115,232,.12); }
+.roi-result { padding: 20px; background: var(--dark); color: #fff; border-radius: 20px; display: grid; gap: 4px; }
+.roi-result small { color: rgba(255,255,255,.68); font-weight: 750; }
+.roi-result strong { font-size: 1.8rem; line-height: 1.12; }
+.note { font-size: .88rem; color: var(--muted); }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.step { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 24px; padding: 24px; min-height: 230px; }
+.step span { display: inline-flex; color: var(--primary); font-weight: 900; margin-bottom: 56px; }
+.step h3 { margin-bottom: 10px; }
+
+.cases-section { background: var(--surface); }
+.case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.case-card { border-radius: 28px; min-height: 330px; padding: 26px; border: 1px dashed rgba(18,24,38,.22); background: linear-gradient(135deg, #f9fafb, #eef2f8); display: flex; flex-direction: column; justify-content: flex-end; }
+.case-card span { align-self: flex-start; padding: 7px 11px; background: #fff; border-radius: 999px; color: var(--accent); font-weight: 850; margin-bottom: auto; }
+.case-card h3 { margin-bottom: 10px; }
+
+.contact-section { background: linear-gradient(135deg, #fff 0%, #eef2f8 100%); }
+.contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 42px; align-items: start; }
+.contact-details { display: grid; gap: 12px; margin-top: 26px; }
+.contact-details a { color: var(--accent); font-weight: 900; }
+.lead-form textarea { resize: vertical; }
+
+.site-footer { background: #080d17; color: #fff; padding: 44px 0; }
+.footer-grid { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 28px; }
+.footer-grid p, .footer-grid span, .footer-grid a { display: block; color: rgba(255,255,255,.66); margin-top: 8px; }
+.footer-grid strong { display: block; margin-bottom: 12px; }
+.footer-brand { margin-bottom: 14px; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 980px) {
+  .nav-toggle { display: block; }
+  .main-nav { position: fixed; inset: 78px 0 auto 0; background: var(--dark); flex-direction: column; align-items: flex-start; padding: 22px 24px 32px; transform: translateY(-120%); transition: transform .25s ease; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .main-nav.open { transform: translateY(0); }
+  .main-nav a, .main-nav button { width: 100%; }
+  .lang-toggle { width: 100%; }
+  .hero-grid, .roi-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-panel { max-width: 680px; }
+  .cards, .equipment-grid, .brand-cards, .strip-grid, .steps, .case-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .container { width: min(100% - 24px, var(--container)); }
+  .hero { padding: 54px 0 50px; }
+  .section { padding: 66px 0; }
+  .cards, .equipment-grid, .brand-cards, .strip-grid, .steps, .case-grid, .footer-grid, .mini-grid { grid-template-columns: 1fr; }
+  .hero-actions .btn { width: 100%; }
+  .metric-card.large { min-height: 150px; }
+  .brand-head { margin-bottom: 44px; }
+  .tab-panel, .roi-card, .lead-form { padding: 22px; }
+}
+
+:root { --hunter-orange: #e87832; --hunter-graphite: #202831; --hunter-paper: #f4f3ef; }
+html { scroll-padding-top: 85px; }
+.hunter-page { background: var(--hunter-paper); padding-bottom: 72px; }
+.hunter-hero { padding: 42px 0 38px; background: var(--hunter-graphite); color: white; }
+.hunter-hero-inner { display: grid; grid-template-columns: 1.05fr 1fr; align-items: stretch; gap: clamp(20px, 6vw, 84px); }
+.hunter-hero-copy { align-self: center; padding: 15px 0; }
+.hunter-back { font-weight: 700; color: #ffd193; }
+.hunter-hero h1 { font-size: clamp(2.4rem, 5.8vw, 5rem); line-height: 1.02; margin: 20px 0 14px; letter-spacing: -.065em; }
+.hunter-hero p { color: #e2e6ec; margin: 0; max-width: 47ch; }
+.hunter-hero figure { margin: 0; border-radius: 20px; background: #fff; padding: 20px; display: grid; place-items: center; position: relative; overflow: hidden; }
+.hunter-hero figure img { width: 100%; height: clamp(220px, 28vw, 360px); object-fit: contain; display: block; }
+.hunter-hero figcaption { font-size: .86rem; color: #394756; font-weight: 650; margin-top: 6px; }
+.hunter-tools { padding: 23px 0 19px; border-bottom: 1px solid #d8d9d5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; }
+.hunter-categories { display: flex; flex-wrap: wrap; gap: 7px; }
+.hunter-categories a { font-size: .9rem; font-weight: 650; color: #263241; background: #fff; border: 1px solid #d4d7d6; border-radius: 999px; padding: 6px 11px; }
+.hunter-categories a:hover { background: #fff2e2; border-color: #dc954d; }
+.hunter-search { min-width: min(100%, 245px); }
+.hunter-search label { display: block; font-size: .89rem; color: #3f4d57; font-weight: 670; }
+.hunter-search input { width: 100%; padding: 7px 10px; color: #182430; background: white; border: 1px solid #a7b0b5; border-radius: 8px; }
+.hunter-group { padding-top: 40px; }
+.hunter-section-heading { margin-bottom: 16px; }
+.hunter-section-heading h2 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.55rem); letter-spacing: -.045em; line-height: 1.15; }
+.hunter-section-heading p { margin: 6px 0 0; color: #4a5661; }
+.hunter-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; align-items: start; }
+.hunter-card { background: white; border: 1px solid #dcdedc; border-radius: 16px; overflow: hidden; }
+.hunter-image { background: white; margin: 0; padding: 14px; border-bottom: 1px solid #ebebea; }
+.hunter-image img { display: block; width: 100%; height: 230px; object-fit: contain; }
+.hunter-card-inner { padding: 18px; }
+.hunter-card h3 { margin: 0; font-size: 1.24rem; line-height: 1.25; }
+.hunter-card-description { color: #475360; margin: 8px 0 15px; }
+.hunter-specs { margin: 16px 0; display: grid; grid-template-columns: 1fr; gap: 6px; }
+.hunter-specs > div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 8px; align-items: center; border-bottom: 1px solid #e6e8e8; padding: 4px 0 7px; }
+.hunter-specs dt { color: #475360; font-size: .87rem; overflow-wrap: anywhere; }
+.hunter-specs dd { margin: 0; font-weight: 740; text-align: right; font-size: .92rem; overflow-wrap: anywhere; }
+.hunter-card .btn { min-height: 40px; padding: 8px 12px; font-size: .91rem; box-shadow: none; }
+.hunter-features { margin: 0 0 15px; }
+.hunter-features summary, .hunter-info summary { cursor: pointer; font-weight: 700; color: #23384d; }
+.hunter-features ul, .hunter-info ul { margin: 8px 0; padding-left: 21px; }
+.hunter-features li, .hunter-info li { margin: 4px 0; color: #45525d; }
+.hunter-features .hunter-source { color: #4b5963; font-size: .79rem; margin: 8px 0 0; }
+.hunter-info { padding-top: 45px; }
+.hunter-info details { background: #fff; border: 1px solid #dcdedc; border-radius: 12px; padding: 13px 17px; margin: 10px 0; }
+.hunter-info h3 { margin: 14px 0 6px; font-size: 1.05rem; }
+.hunter-info p { margin: 8px 0; color: #45525d; }
+.hunter-info a { font-weight: 650; text-decoration: underline; }
+.hunter-footer { background: var(--dark); color: white; padding: 20px 0; }
+.hunter-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 26px; }
+.hunter-page [hidden] { display: none; }
+.hunter-page :focus-visible { outline: 3px solid #a44e14; outline-offset: 2px; }
+.brand-card.hunter .btn { margin-top: 12px; }
+@media (max-width: 880px) {
+  .hunter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 580px) {
+  .hunter-hero { padding: 19px 0 24px; }
+  .hunter-hero-inner, .hunter-grid { grid-template-columns: 1fr; }
+  .hunter-hero-inner { gap: 9px; }
+  .hunter-hero figure { padding: 12px; }
+  .hunter-hero figure img { height: 205px; }
+  .hunter-image img { height: 207px; }
+  .hunter-group { padding-top: 29px; }
+}
+.hunter-detail-image { display: block; width: 100%; height: 155px; margin: 8px 0; object-fit: contain; }
+
+.hunter-list-actions { display:flex; gap:6px 12px; flex-wrap:wrap; align-items:center; }
+.hunter-detail-button { color:#334a64; text-decoration:underline; text-underline-offset:3px; font-weight:700; }
+.hunter-card h3 a:hover { text-decoration:underline; }
+.hunter-brochure-intro { margin-top: 15px; }
+.hunter-brochure-summary { margin: 0; color: #34445a; }
+.hunter-brochure-columns { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 13px; align-items: start; margin-top: 13px; }
+.hunter-brochure-columns > div { display: grid; gap: 11px; }
+.hunter-brochure-columns h3 { margin: 0 0 8px; font-size: 1.13rem; }
+.hunter-brochure-gallery { margin-top: 13px; }
+.hunter-brochure-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,195px),1fr)); gap: 13px; }
+.hunter-brochure-gallery-grid figure { margin: 0; border: 1px solid #e2e7e9; border-radius: 10px; padding: 8px; }
+.hunter-brochure-gallery-grid img { display: block; width: 100%; height: 190px; object-fit: contain; }
+.hunter-brochure-gallery-grid figcaption, .hunter-brochure-source { color: #465675; font-size: .87rem; }
+.hunter-brochure-note { margin: 11px 0 0; border-left: 3px solid #d6812e; background: #fff5e5; padding: 8px 11px; }
+.hunter-brochure-category-note { color: #53617e; font-size: .85rem; }
+.hunter-brochure-links { display: flex; gap: 7px 16px; flex-wrap: wrap; margin: 13px 0 4px; }
+.hunter-brochure-links a, .hunter-legacy-product a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.hunter-legacy-product { padding-top: 50px; }
+.hunter-legacy-product .hunter-grid { margin-top: 11px; }
+@media(max-width: 730px) {
+  .hunter-brochure-columns { grid-template-columns: 1fr; }
+  .hunter-brochure-gallery-grid img { height: 168px; }
+}
+</style>
+<link href="assets/improvements.css" rel="stylesheet"/><link href="https://garagetech.md/hunter.html" hreflang="ru" rel="alternate"/><link href="https://garagetech.md/ro/hunter.html" hreflang="ro" rel="alternate"/><link href="https://garagetech.md/hunter.html" hreflang="x-default" rel="alternate"/><link href="https://garagetech.md/hunter.html" rel="canonical"/><meta content="Каталог Hunter | GarageTech Moldova" property="og:title"/><meta content="Каталог оборудования Hunter для автосервисов в Молдове. Echipamente Hunter pentru service-uri auto din Moldova." property="og:description"/><meta content="ru_MD" property="og:locale"/><style>.gt-company-contact{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;overflow-wrap:anywhere}.gt-contact-strip{padding:1rem;background:#17212b;color:#fff}.gt-contact-strip a{color:#fff;text-decoration:underline}.site-footer .gt-company-contact{display:grid;gap:.35rem}</style>
+<link rel="stylesheet" href="assets/graphite.css"/>
+</head>
+<body>
+<header class="site-header" id="top">
+<div class="container nav-wrap">
+<a aria-label="GarageTech Moldova home" class="brand" href="index.html#top">
+<span class="brand-mark">GT</span>
+<span class="brand-text">
+<strong>GarageTech</strong>
+<small>Moldova</small>
+</span>
+</a>
+<button aria-expanded="false" aria-label="Открыть меню" class="nav-toggle" type="button">
+<span></span><span></span><span></span>
+</button>
+<nav aria-label="Главное меню" class="main-nav">
+<a data-ro="Branduri" data-ru="Бренды" href="index.html#brands">Бренды</a>
+
+<a class="nav-cta" data-ro="Solicită calcul" data-ru="Получить расчёт" href="index.html#contact">Получить расчёт</a>
+<a aria-label="Română" class="lang-toggle" data-lang="ru" href="ro/hunter.html">RO</a>
+</nav>
+</div>
+</header>
+<main class="hunter-page">
+<section class="hunter-hero">
+<div class="container hunter-hero-inner">
+<div class="hunter-hero-copy"><a class="hunter-back" data-ro="Toate brandurile" data-ru="Все бренды" href="index.html#brands">Все бренды</a><h1 data-ro="Echipamente Hunter" data-ru="Оборудование Hunter">Оборудование Hunter</h1><p data-ro="Standuri de geometrie, mașini pentru montarea și echilibrarea anvelopelor, elevatoare și sisteme de verificare pentru service-uri auto." data-ru="Стенды сход-развала, шиномонтажные и балансировочные станки, подъёмники и системы проверки для СТО.">Стенды сход-развала, шиномонтажные и балансировочные станки, подъёмники и системы проверки для СТО.</p></div>
+<figure><img alt="Hunter HawkEye® Elite" fetchpriority="high" src="assets/hunter/catalog-900eb6bb982ed043.jpg"/><figcaption>HawkEye® Elite</figcaption></figure>
+</div>
+</section>
+<div class="container">
+<div class="hunter-tools">
+<nav aria-label="Hunter" class="hunter-categories"><a data-ro="Geometria roților" data-ru="Сход-развал" href="#hunter-alignment">Сход-развал</a><a data-ro="Elevatoare" data-ru="Подъёмники" href="#hunter-lifts">Подъёмники</a><a data-ro="Echilibrarea roților" data-ru="Балансировка" href="#hunter-balance">Балансировка</a><a data-ro="Montarea anvelopelor" data-ru="Шиномонтаж" href="#hunter-tyre">Шиномонтаж</a><a data-ro="Rectificarea frânelor" data-ru="Проточка тормозов" href="#hunter-brakes">Проточка тормозов</a><a data-ro="Verificarea vehiculelor" data-ru="Проверка автомобилей" href="#hunter-inspection">Проверка автомобилей</a><a data-ro="Software pentru service-uri" data-ru="Программы для СТО" href="#hunter-software">Программы для СТО</a><a data-ro="Arhiva modelelor" data-ru="Архив моделей" href="#hunter-legacy">Архив моделей</a></nav>
+<div class="hunter-search" hidden="">
+<label for="hunter-search"><span data-ro="Caută în catalog" data-ru="Поиск по каталогу">Поиск по каталогу</span></label>
+<input autocomplete="off" id="hunter-search" placeholder="HawkEye, Maverick…" type="search"/>
+</div>
+</div>
+<p class="hunter-no-results" hidden="" role="status"><span data-ro="Nu am găsit rezultate. Încercați o altă denumire." data-ru="Ничего не найдено. Попробуйте другое название.">Ничего не найдено. Попробуйте другое название.</span></p>
+<section class="hunter-group" id="hunter-alignment">
+<div class="hunter-section-heading"><h2 data-ro="Geometria roților" data-ru="Сход-развал">Сход-развал</h2><p data-ro="Standuri pentru autoturisme și vehicule comerciale." data-ru="Стенды для легковых и грузовых автомобилей.">Стенды для легковых и грузовых автомобилей.</p></div>
+<div class="hunter-grid"><article class="hunter-card" data-page="10" id="hunter-model-hawkeye-elite" data-search="HawkEye® Elite Стенд сход-развала с программой WinAlign® полного функционала, адаптерами QuickGrip® и несколькими вариантами компоновки для автосервиса. Установка мишени на одно колесо 5 секунд Время измерения по каталогу Hunter 70 секунд ПО WinAlign® Полный набор функций Подробнее Запросить предложение Stand de geometrie a roților cu suita completă WinAlign®, adaptoare QuickGrip® și mai multe configurații pentru atelier. Montarea țintei pe o roată 5 secunde Durata măsurării conform catalogului Hunter 70 de secunde Software WinAlign® Suită completă de funcții Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/hawkeye-elite.html"><img alt="Стенд HawkEye® Elite на рабочем посту" decoding="async" src="assets/hunter/brochures/photo-34b4059d9aefe929.webp"/><h3>HawkEye® Elite</h3></a></article>
+<article class="hunter-card" data-page="12" id="hunter-model-standard-alignment" data-search="Standard Alignment Стенд для измерения углов установки колёс с программой WinAlign® Lite и встроенным расчётом параметров с учётом высоты кузова. Измерение углов установки колёс 70 секунд ПО WinAlign® Lite Языки ПО 32 Подробнее Запросить предложение Stand pentru măsurarea geometriei roților, cu WinAlign® Lite și calcul integrat al valorilor în funcție de înălțimea caroseriei. Măsurarea geometriei roților 70 de secunde Software WinAlign® Lite Limbi ale software-ului 32 Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/standard-alignment.html"><img alt="Hunter WinAlign Lite с консолью и балкой камер" decoding="async" src="assets/hunter/brochures/photo-7e1eb602bc70c1ab.webp"/><h3>Standard Alignment</h3></a></article>
+<article class="hunter-card" data-page="14" id="hunter-model-hawkeye-xl" data-search="HawkEye® XL Стенд для измерения и регулировки углов установки колёс многоосных грузовиков и прицепов. Одновременно измеряемые оси 3 Поддерживаемые конфигурации осей 60+ Измерение трёх осей 4 минуты Подробнее Запросить предложение Stand pentru măsurarea și reglarea geometriei roților camioanelor cu mai multe axe și ale remorcilor. Axe măsurate simultan 3 Configurații de axe acceptate 60+ Măsurarea a trei axe 4 minute Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/hawkeye-xl.html"><img alt="Hunter HawkEye® XL" decoding="async" src="assets/hunter/catalog-954ff5319737c0e9.jpg"/><h3>HawkEye® XL</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-dsp700" data-search="Hunter DSP700 Беспроводные измерительные датчики для регулировки углов установки четырёх колёс. В серию входят DSP706 и DSP708 с различными возможностями работы возле низких бамперов и спойлеров. Модели DSP706 и DSP708 Диаметр дисков со штатными адаптерами 10–24,5″ (254–622 мм) Диаметр диска с расширителями До 28″ Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/dsp700.html"><img alt="Датчики DSP700 на измерительном посту с консолью PA130E" loading="lazy" src="assets/hunter/brochures/photo-8f4fefdfe840dbd0.webp"/><h3>Hunter DSP700</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-proalign" data-search="Hunter ProAlign (HawkEye HS222) Система регулировки углов установки колёс с цифровыми камерами HawkEye и отражающими мишенями QuickGrip. Предусмотрены напольная, мобильная и настенная конфигурации. Ход балки HS222MLAS 1460 мм Ход балки HS222CMAE 902 мм Монтаж камер у стены Около 25 мм от стены Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/proalign.html"><img alt="Пост ProAlign с камерами HawkEye и мишенью на переднем колесе" loading="lazy" src="assets/hunter/brochures/photo-1eca3b303eff7f8d.webp"/><h3>Hunter ProAlign (HawkEye HS222)</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-pa200-proalign" data-search="Hunter PA200 ProAlign (HawkEye HS221) Семейство стендов развал-схождения PA200 с ПО ProAlign 2. Для поста предлагаются камеры HawkEye HS221 или беспроводные датчики DSP700, а также несколько вариантов консоли. Штатные адаптеры HawkEye 10–24,5″ (254–622 мм) Диаметр с расширителями До 28″ Комплект HawkEye 4 мишени, 4 самоцентрирующихся адаптера и крепления для хранения Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/pa200-proalign.html"><img alt="Система PA200 ProAlign с камерами HawkEye на посту развал-схождения" loading="lazy" src="assets/hunter/brochures/photo-f50179e638344667.webp"/><h3>Hunter PA200 ProAlign (HawkEye HS221)</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-pt200" data-search="Hunter PT200 ProAlign® HD (PT210E) Грузовой стенд сход-развала серии Hunter PT200 с программой ProAlign® 2 HD. Показанная в брошюре консоль PT210E работает с оптическими датчиками DSP740T и самоцентрирующимися колёсными адаптерами. Консоль из проспекта PT210E Программное обеспечение ProAlign® 2 HD Совместимые датчики DSP740T Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/pt200.html"><img alt="Консоль серии PT200 на посту проверки грузового автомобиля" loading="lazy" src="assets/hunter/brochures/photo-bf6fc013d55fb51e.webp"/><h3>Hunter PT200 ProAlign® HD (PT210E)</h3></a></article></div>
+</section><section class="hunter-group" id="hunter-lifts">
+<div class="hunter-section-heading"><h2 data-ro="Elevatoare" data-ru="Подъёмники">Подъёмники</h2><p data-ro="Elevatoare tip foarfecă pentru posturile de geometrie." data-ru="Ножничные платформы для постов сход-развала.">Ножничные платформы для постов сход-развала.</p></div>
+<div class="hunter-grid"><article class="hunter-card" data-page="16" id="hunter-model-scissor-alignment-lifts" data-search="Scissor Alignment Lifts Компактные ножничные подъёмники для постов сход-развала с открытым доступом к автомобилю спереди и сзади. Варианты грузоподъёмности 4 500–7 200 кг Пневматические траверсы с поворотными опорами, опция 2 Ширина платформ 610 мм Подробнее Запросить предложение Elevatoare foarfecă compacte pentru posturile de geometrie a roților, cu acces liber la vehicul din față și din spate. Capacități de ridicare disponibile 4 500–7 200 kg Traverse pneumatice cu brațe pivotante, opțional 2 Lățimea platformelor 610 mm Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/scissor-alignment-lifts.html"><img alt="Hunter Scissor Alignment Lifts" decoding="async" src="assets/hunter/catalog-cc111802cb279054.jpg"/><h3>Scissor Alignment Lifts</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-rx45" data-search="Hunter RX45 Ножничный подъёмник на 4 500 кг для поста сход-развала и общего обслуживания. Выпускается с обычными и удлинёнными платформами, с установкой на пол или заподлицо. Грузоподъёмность RX45 / RX45L 4 500 кг Максимальная база для общего обслуживания RX45, над полом / заподлицо 4 343 / 4 241 мм Максимальная база для двухколёсного сход-развала RX45, над полом / заподлицо 4 216 / 4 115 мм Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/rx45.html"><img alt="Ножничный подъёмник серии RX на посту обслуживания. Фото из брошюры RX45 / RX54." loading="lazy" src="assets/hunter/brochures/photo-e0d6cd359ea7238f.webp"/><h3>Hunter RX45</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-l-451l" data-search="Hunter L-451L Удлинённый четырёхстоечный подъёмник семейства L451 для обслуживания и регулировки углов установки колёс. Платформы шириной 660 мм и грузоподъёмность 8 164 кг подходят для крупного транспорта в пределах паспортных ограничений. Максимальная масса автомобиля 8 164 кг Ширина каждой платформы 26″ (около 660 мм) Макс. база для общего обслуживания, удлинённая / стандартная версия 5 766 / 4 902 мм Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/l-451l.html"><img alt="Четырёхстоечная платформа семейства L451. В брошюре показано исполнение L451T-IS-PRR с опциональной подсветкой." loading="lazy" src="assets/hunter/brochures/photo-ec436574693253c0.webp"/><h3>Hunter L-451L</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-rx45l" data-search="Hunter RX45L Удлинённая версия ножничного подъёмника Hunter RX45 для обслуживания автомобилей и регулировки углов установки колёс. Грузоподъёмность 4 500 кг. Грузоподъёмность 4 500 кг Максимальная база для двухколёсного сход-развала, над полом / заподлицо 4 547 / 4 445 мм Длина по чертежу 6 458 мм Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/rx45l.html"><img alt="Ножничный подъёмник серии RX на посту обслуживания. Фото из брошюры RX45 / RX54." loading="lazy" src="assets/hunter/brochures/photo-e0d6cd359ea7238f.webp"/><h3>Hunter RX45L</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-rx54" data-search="Hunter RX54 Ножничный подъёмник для обслуживания автомобилей и сход-развала с грузоподъёмностью 5 400 кг. Предусмотрены надпольная и заглублённая установки. Грузоподъёмность 5 400 кг Минимальная высота 254 мм Максимальная база для общего обслуживания, над полом / заподлицо 4 673 / 4 572 мм Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/rx54.html"><img alt="Ножничный подъёмник серии RX на посту обслуживания. Фото из брошюры RX45 / RX54." loading="lazy" src="assets/hunter/brochures/photo-e0d6cd359ea7238f.webp"/><h3>Hunter RX54</h3></a></article></div>
+</section><section class="hunter-group" id="hunter-balance">
+<div class="hunter-section-heading"><h2 data-ro="Echilibrarea roților" data-ru="Балансировка">Балансировка</h2><p data-ro="Mașini de echilibrat pentru roțile autoturismelor și ale vehiculelor comerciale." data-ru="Станки для легковых, коммерческих и грузовых колёс.">Станки для легковых, коммерческих и грузовых колёс.</p></div>
+<div class="hunter-grid"><article class="hunter-card" data-model-codes="RFW30E RFW20E RFW10E RFW00E" data-page="18" id="hunter-model-road-force-walkaway" data-search="Road Force® WalkAway™ (RFW) Диагностический балансировочный стенд Hunter с нагрузочным роликом и автоматической накачкой WalkAway™. Измеряет дисбаланс и силовую неоднородность шины под нагрузкой. Ширина обода 38–521 мм Диаметр обода 254–762 мм Диаметр обода в режиме ALU 356–1 016 мм Подробнее Запросить предложение Mașină de echilibrat Hunter cu funcții de diagnosticare, rolă de sarcină și umflare automată WalkAway™. Măsoară dezechilibrul și variația forței radiale a anvelopei sub sarcină. Lățimea jantei 38–521 mm Diametrul jantei 254–762 mm Diametrul jantei în modul ALU 356–1.016 mm Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/road-force-walkaway.html"><img alt="Hunter Road Force® WalkAway™ (RFW)" decoding="async" src="assets/hunter/rfw-product.webp"/><h3>Road Force® WalkAway™ (RFW)</h3></a></article>
+<article class="hunter-card" data-page="20" id="hunter-model-smartweight-elite" data-search="SmartWeight® Elite Балансировочный стенд для точной балансировки за 70 секунд по данным производителя. Максимальная ширина колеса 20,5″ Максимальный диаметр обода 30″ Максимальный диаметр колеса 1 117 мм Подробнее Запросить предложение Mașină de echilibrat pentru echilibrarea precisă a unei roți în 70 de secunde, conform producătorului. Lățimea maximă a roții 20,5″ Diametrul maxim al jantei 30″ Diametrul maxim al roții 1.117 mm Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/smartweight-elite.html"><img alt="SmartWeight Elite с дополнительным оснащением" decoding="async" src="assets/hunter/brochures/photo-ecfedbeea5639ef1.webp"/><h3>SmartWeight® Elite</h3></a></article>
+<article class="hunter-card" data-page="22" id="hunter-model-smartweight" data-search="SmartWeight® Серия балансировочных стендов с понятным интерфейсом и технологией SmartWeight® для снижения расхода грузиков. Балансировка одним грузиком, по данным Hunter 60 % случаев Снижение расхода грузиков, по данным Hunter 30 % Средняя экономия массы грузиков за год, по данным Hunter 7 130 унций Подробнее Запросить предложение Gamă de mașini de echilibrat cu interfață intuitivă și tehnologie SmartWeight® pentru reducerea consumului de greutăți. Echilibrare cu o singură greutate, conform Hunter 60 % din cazuri Reducerea consumului de greutăți, conform Hunter 30 % Economie medie anuală la masa greutăților, conform Hunter 7.130 oz Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/smartweight.html"><img alt="Hunter SmartWeight®" decoding="async" src="assets/hunter/catalog-4a52b62d2abd3d9d.jpg"/><h3>SmartWeight®</h3></a></article>
+<article class="hunter-card" data-page="24" id="hunter-model-hd-elite" data-search="HD Elite™ Диагностический балансировочный стенд для устранения вибраций колёс грузовых автомобилей. Подходит и для колёс легковых автомобилей и лёгкого коммерческого транспорта. Максимальная ширина колеса 19,5″ Максимальный диаметр обода 30″ Максимальный диаметр колеса 1 219 мм с подъёмником, 1 321 мм без него Подробнее Запросить предложение Mașină de echilibrat cu diagnosticare pentru eliminarea vibrațiilor roților vehiculelor grele. Poate deservi și roți de autoturisme și vehicule comerciale ușoare. Lățimea maximă a roții 19,5″ Diametrul maxim al jantei 30″ Diametrul maxim al roții 1 219 mm cu elevator, 1 321 mm fără elevator Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/hd-elite.html"><img alt="Hunter HD Elite™" decoding="async" src="assets/hunter/catalog-4310fae175154894.jpg"/><h3>HD Elite™</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-gsp9600hd" data-search="Hunter GSP9600HD ForceMatch® HD Диагностический балансировочный стенд для легкового, лёгкого коммерческого и тяжёлого грузового транспорта. Версия GSP962243E оснащена пневматическим подъёмником для колёс в сборе массой до 227 кг. Комплектация по брошюре GSP962243E Ширина диска 38–495 мм Диаметр диска 254–762 мм Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/gsp9600hd.html"><img alt="GSP962243E с подъёмником, станок показан с опциями" loading="lazy" src="assets/hunter/brochures/photo-106ee46d1f8b602d.webp"/><h3>Hunter GSP9600HD ForceMatch® HD</h3></a></article><article class="hunter-card" data-model-codes="SmartWeight NH SWHN00E" id="hunter-model-smartweight-hn-swhn00e" data-search="SmartWeight® HN — SWHN00E Балансировочный стенд Hunter для колёс массой до 79 кг. Серия HN сочетает мощный двигатель, стальной корпус, проверку центрирования CenteringCheck® и управление одной ручкой. Модель SWHN00E Ширина обода 38–521 мм (1,5–20,5″) Диаметр обода 254–762 мм (10–30″) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/smartweight-hn-swhn00e.html"><img alt="SmartWeight HN SWHN00E с колёсным подъёмником и HammerHead® (опции)" loading="lazy" src="assets/hunter/brochures/photo-f856923542070cc7.webp"/><h3>SmartWeight® HN — SWHN00E</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-smartweight-pro-swp70e" data-search="SmartWeight® Pro — SWP70E Версия SmartWeight Pro с защитным кожухом и внешним лазером. Измеряет ширину колеса при опускании кожуха, проверяет центрирование и подсказывает точку установки грузика. Модель SWP70E В стандартной комплектации Кожух и внешний лазер Ширина обода 38–508 мм (1,5–20″) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/smartweight-pro-swp70e.html"><img alt="SWP70E с HammerHead®, колёсным подъёмником и комплектом BullsEye® (опции)" loading="lazy" src="assets/hunter/brochures/photo-3acd5a3b057a2068.webp"/><h3>SmartWeight® Pro — SWP70E</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-smartweight-pro-swp60e" data-search="SmartWeight® Pro — SWP60E Версия SmartWeight Pro с защитным кожухом, проверкой центрирования и лазерным позиционированием грузиков. Подходит для регулярной балансировки легковых колёс. Модель SWP60E В стандартной комплектации Кожух Ширина обода 38–508 мм (1,5–20″) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/smartweight-pro-swp60e.html"><img alt="Иллюстрация серии, в брошюре на фото SWP70E; оснащение SWP60E отличается" loading="lazy" src="assets/hunter/brochures/photo-3acd5a3b057a2068.webp"/><h3>SmartWeight® Pro — SWP60E</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-smartweight-pro-swp00e" data-search="SmartWeight® Pro — SWP00E Компактное исполнение SmartWeight Pro с системой SmartWeight и CenteringCheck. Заводские габариты этой версии меньше, чем у SWP70E и SWP60E. Модель SWP00E В стандартной комплектации Базовая комплектация SmartWeight Pro Ширина обода 38–508 мм (1,5–20″) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/smartweight-pro-swp00e.html"><img alt="Иллюстрация серии, в брошюре на фото SWP70E; оснащение SWP00E отличается" loading="lazy" src="assets/hunter/brochures/photo-3acd5a3b057a2068.webp"/><h3>SmartWeight® Pro — SWP00E</h3></a></article></div>
+</section><section class="hunter-group" id="hunter-tyre">
+<div class="hunter-section-heading"><h2 data-ro="Montarea anvelopelor" data-ru="Шиномонтаж">Шиномонтаж</h2><p data-ro="Mașini cu prindere centrală, modele convenționale și mașini pentru camioane." data-ru="Станки с центральным креплением, классические и грузовые модели.">Станки с центральным креплением, классические и грузовые модели.</p></div>
+<div class="hunter-grid"><article class="hunter-card" data-page="26" id="hunter-model-revolution" data-search="Revolution™ Полностью автоматический шиномонтажный станок с сенсорным экраном и полуавтономным режимом WalkAway™. Макс. ширина колеса 15″ Макс. диаметр диска 30″ Макс. диаметр колеса 1 270 мм Подробнее Запросить предложение Mașină complet automată de montat și demontat anvelope, cu ecran tactil și mod semiautonom WalkAway™. Lățime maximă a roții 15″ Diametru maxim al jantei 30″ Diametru maxim al roții 1 270 mm Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/revolution.html"><img alt="Hunter Revolution во время работы" decoding="async" src="assets/hunter/brochures/photo-c83633a69d5933d1.webp"/><h3>Revolution™</h3></a></article>
+<article class="hunter-card" data-page="28" id="hunter-model-maverick" data-search="Maverick® Гидравлический шиномонтажный станок с плавным управлением и инструментальной головкой SmartSet™. Макс. ширина колеса 19″ Макс. диаметр диска 34″ Макс. диаметр колеса 1 270 мм Подробнее Запросить предложение Mașină hidraulică de montat și demontat anvelope, cu comenzi progresive și cap de lucru SmartSet™. Lățime maximă a roții 19″ Diametru maxim al jantei 34″ Diametru maxim al roții 1 270 mm Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/maverick.html"><img alt="Hunter Maverick TCMPRO с подъёмником" decoding="async" src="assets/hunter/brochures/photo-69805f70ab60d9ac.webp"/><h3>Maverick®</h3></a></article>
+<article class="hunter-card" data-page="30" id="hunter-model-center-clamp" data-search="Center-Clamp Серия простых в работе шиномонтажных станков с центральной фиксацией для защиты колёсного диска. Макс. ширина колеса 14″ Макс. диаметр диска 30″ Макс. диаметр колеса 1 016 мм Подробнее Запросить предложение Gamă de mașini ușor de utilizat, cu prindere centrală pentru protejarea jantei la montarea și demontarea anvelopelor. Lățime maximă a roții 14″ Diametru maxim al jantei 30″ Diametru maxim al roții 1 016 mm Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/center-clamp.html"><img alt="Hunter Center-Clamp" decoding="async" src="assets/hunter/catalog-f2113ea0be57b8e1.jpg"/><h3>Center-Clamp</h3></a></article>
+<article class="hunter-card" data-page="32" id="hunter-model-automatic-swing-arm" data-search="Automatic Swing Arm Шиномонтажные станки традиционного типа с автоматической поворотной консолью и наружным зажимом диска. Макс. ширина колеса 14″ Диапазон наружного зажима диска 10–26″ Макс. диаметр колеса 1 099 мм Подробнее Запросить предложение Mașini convenționale de montat și demontat anvelope, cu braț pivotant automat și prindere exterioară a jantei. Lățime maximă a roții 14″ Interval de prindere exterioară a jantei 10–26″ Diametru maxim al roții 1 099 mm Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/automatic-swing-arm.html"><img alt="Hunter Automatic Swing Arm" decoding="async" src="assets/hunter/catalog-0c913093595dd465.jpg"/><h3>Automatic Swing Arm</h3></a></article>
+<article class="hunter-card" data-page="34" id="hunter-model-automatic-tilt-back" data-search="Automatic Tilt-Back Шиномонтажные станки традиционного типа с прочной конструкцией и откидной колонной. Макс. ширина колеса 14″ Макс. диаметр диска 25″ Макс. диаметр колеса 1 099 мм Подробнее Запросить предложение Mașini convenționale de montat și demontat anvelope, cu structură robustă și coloană rabatabilă. Lățime maximă a roții 14″ Diametru maxim al jantei 25″ Diametru maxim al roții 1 099 mm Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/automatic-tilt-back.html"><img alt="Hunter Automatic Tilt-Back" decoding="async" src="assets/hunter/catalog-0a40e7e6770f9e24.jpg"/><h3>Automatic Tilt-Back</h3></a></article>
+<article class="hunter-card" data-page="36" id="hunter-model-swing-arm" data-search="Swing Arm Простые в работе шиномонтажные станки традиционного типа с поворотной консолью. Макс. ширина колеса 14″ Диапазон наружного зажима диска 10–26″ у большинства моделей Макс. диаметр колеса 1 168 мм Подробнее Запросить предложение Mașini convenționale de montat și demontat anvelope, ușor de utilizat, cu braț pivotant. Lățime maximă a roții 14″ Interval de prindere exterioară a jantei 10–26″ la majoritatea modelelor Diametru maxim al roții 1 168 mm Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/swing-arm.html"><img alt="Hunter Swing Arm" decoding="async" src="assets/hunter/catalog-d1a376e510cb7622.jpg"/><h3>Swing Arm</h3></a></article>
+<article class="hunter-card" data-page="38" id="hunter-model-heavy-duty-tyre-changers" data-search="Heavy-Duty Tyre Changers Серия станков для быстрого и безопасного монтажа и демонтажа крупногабаритных шин коммерческого транспорта. Подробнее Запросить предложение Gamă de mașini pentru montarea și demontarea rapidă și sigură a anvelopelor de mari dimensiuni pentru vehicule comerciale. Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/heavy-duty-tyre-changers.html"><img alt="Hunter Heavy-Duty Tyre Changers" decoding="async" src="assets/hunter/catalog-3d103db581b6f007.jpg"/><h3>Heavy-Duty Tyre Changers</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-auto34r" data-search="Hunter Auto34R (TCA34R) Шиномонтажный станок с центральным зажимом и безрычажной головкой для дисков 10–34″. Телескопическая регулировка под размер колеса, память положения головки и встроенный подъёмник упрощают работу с крупными и сложными колёсами. Диаметр диска 10–34″ Максимальный диаметр шины 1651 мм (65″) Максимальная ширина колеса 482 мм (19″) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/auto34r.html"><img alt="Hunter Auto34R (TCA34R)" loading="lazy" src="assets/hunter/brochures/photo-21757c2915f71e03.webp"/><h3>Hunter Auto34R (TCA34R)</h3></a></article><article class="hunter-card" data-model-codes="TCX37" id="hunter-model-tc37" data-search="Hunter TC37 Шиномонтажный станок с центральным зажимом и традиционной полимерной головкой для дисков 10–26″. Предусмотрены варианты с подъёмником колеса и боковой лопатой. Диаметр диска 10–26″ Максимальный диаметр шины 1168 мм (46″) Максимальная ширина шины 381 мм (15″) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/tc37.html"><img alt="Базовый Hunter TC37" loading="lazy" src="assets/hunter/brochures/photo-7e79a4249d30c777.webp"/><h3>Hunter TC37</h3></a></article><article class="hunter-card" data-model-codes="TCX39" id="hunter-model-tc39" data-search="Hunter TC39 Шиномонтажный станок с центральным зажимом и безрычажной головкой для дисков 10–26″. Предусмотрены варианты с подъёмником колеса и боковой лопатой. Диаметр диска 10–26″ Максимальный диаметр шины 1168 мм (46″) Максимальная ширина шины 381 мм (15″) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/tc39.html"><img alt="Hunter TC39 во время работы" loading="lazy" src="assets/hunter/brochures/photo-c2fa7ff9f4060294.webp"/><h3>Hunter TC39</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-tcx70" data-search="Hunter TCX70 Шиномонтажный станок с центральным зажимом, безрычажной головкой и двумя роликами. Подходит для обслуживания низкопрофильных шин и RunFlat. Диапазон зажима дисков 12–30″ (305–762 мм) Максимальный диаметр колеса 45″ (1 143 мм) Максимальная ширина колеса 15″ (381 мм) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/tcx70.html"><img alt="Hunter TCX70" loading="lazy" src="assets/hunter/brochures/photo-a813748bb9054c2d.webp"/><h3>Hunter TCX70</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-tcx625hd" data-search="Hunter TCX625HD Грузовой шиномонтажный станок для дорожных шин с наклонной посадочной полкой, включая сверхширокие одиночные Supersingle. Диаметр обода 14–26″ Минимальное центральное отверстие 3,94″ (100 мм) Диаметр колеса до 55″ (около 1 400 мм) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/tcx625hd.html"><img alt="Hunter TCX625HD, в брошюре показано исполнение TCX625PHD с крышкой и рампами" loading="lazy" src="assets/hunter/brochures/photo-bf0f53492fb8678d.webp"/><h3>Hunter TCX625HD</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-tcx630hd" data-search="Hunter TCX630HD Шиномонтажный стенд для грузовиков, автобусов и тяжелой техники. Работает с камерными, бескамерными и колесами с бортовыми кольцами. Диаметр обода 14–26″ Минимальное центральное отверстие 3,94″ (100 мм) Диаметр колеса до 63″ (около 1 600 мм) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/tcx630hd.html"><img alt="Hunter TCX630HD" loading="lazy" src="assets/hunter/brochures/photo-ec8b7e0aa0cdb16e.webp"/><h3>Hunter TCX630HD</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-tcx640hd" data-search="Hunter TCX640HD Грузовой шиномонтажный станок для дорожных шин, колес сельскохозяйственной техники и специализированных колесных сборок. Диаметр обода 14–46″, до 56″ с расширителями Минимальное центральное отверстие 3,94″ (100 мм) Диаметр колеса до 90,5″ (около 2 299 мм) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/tcx640hd.html"><img alt="Hunter TCX640HD" loading="lazy" src="assets/hunter/brochures/photo-425e2e4bac1b13e7.webp"/><h3>Hunter TCX640HD</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-tcx645hd" data-search="Hunter TCX645HD Грузовой шиномонтажный станок для дорожных шин, колес сельскохозяйственной техники и специализированных колесных сборок. Диаметр обода 14–46″, до 56″ с расширителями Минимальное центральное отверстие 3,94″ (100 мм) Диаметр колеса до 90,5″ (около 2 299 мм) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/tcx645hd.html"><img alt="Hunter TCX645HD" loading="lazy" src="assets/hunter/brochures/photo-65cf4f26baf2fe26.webp"/><h3>Hunter TCX645HD</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-tcx660hd" data-search="Hunter TCX660HD Крупноформатный шиномонтажный станок для грузовиков, тракторов, навесного оборудования и спецтехники. Допустимая масса колесной сборки — до 2,5 т. Диаметр обода 14–56″ Минимальное центральное отверстие 3,94″ (100 мм) Диаметр колеса до 102,4″ (около 2 601 мм) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/tcx660hd.html"><img alt="Hunter TCX660HD" loading="lazy" src="assets/hunter/brochures/photo-c287e8e02a2532e6.webp"/><h3>Hunter TCX660HD</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-tcx53" data-search="Hunter TCX53 Серия шиномонтажных станков с поворотным рычагом, кулачковым зажимом и боковым отжимом борта PowerOut™. Характеристики ниже относятся к исполнениям APLS, EPLS и HPLS. Диапазон зажима ободов, APLS / EPLS / HPLS 10–26″ Максимальный диаметр шины 46″ (около 1 168 мм) Максимальная ширина колеса 14″ (356 мм) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/tcx53.html"><img alt="TCX53EPLS — вариант семейства Hunter TCX53" loading="lazy" src="assets/hunter/brochures/photo-bdef85bc3540b080.webp"/><h3>Hunter TCX53</h3></a></article><article class="hunter-card" data-model-codes="" id="hunter-model-tcx59" data-search="Hunter TCX59 Шиномонтажный станок с автоматическим отводом консоли, безрычажной головкой и системой импульсной посадки борта FastBlast™. Диапазон зажима ободов 10–26″ Максимальный диаметр шины 45″ (1 143 мм) Максимальная ширина колеса 14″ (356 мм) Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/tcx59.html"><img alt="Hunter TCX59" loading="lazy" src="assets/hunter/brochures/photo-e5f06d860401cb15.webp"/><h3>Hunter TCX59</h3></a></article></div>
+</section><section class="hunter-group" id="hunter-brakes">
+<div class="hunter-section-heading"><h2 data-ro="Rectificarea frânelor" data-ru="Проточка тормозов">Проточка тормозов</h2><p data-ro="Rectificarea discurilor și tamburilor de frână." data-ru="Обработка тормозных дисков и барабанов.">Обработка тормозных дисков и барабанов.</p></div>
+<div class="hunter-grid"><article class="hunter-card" data-page="40" id="hunter-model-autocomp-elite" data-search="AutoComp Elite® Токарный станок для быстрой проточки тормозных дисков непосредственно на автомобиле. Регулируемая частота вращения шпинделя 0–150 об/мин Максимальный диаметр тормозного диска 409 мм, 432 мм с удлинённым резцом Максимальная толщина тормозного диска 44 мм, 70 мм с удлинённым резцом Подробнее Запросить предложение Strung pentru strunjirea rapidă a discurilor de frână direct pe vehicul. Turația reglabilă a arborelui principal 0–150 rot/min Diametrul maxim al discului de frână 409 mm, 432 mm cu dispozitiv de tăiere extins Grosimea maximă a discului de frână 44 mm, 70 mm cu dispozitiv de tăiere extins Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/autocomp-elite.html"><img alt="AutoComp Elite на комплектной тележке." decoding="async" src="assets/hunter/brochures/photo-e34bfd40fc1a7389.webp"/><h3>AutoComp Elite®</h3></a></article>
+<article class="hunter-card" data-page="42" id="hunter-model-bl-series" data-search="BL Series Комбинированный настольный токарный станок для проточки тормозных дисков и барабанов. Диаметр тормозного диска 152–558 мм Диаметр тормозного барабана 152–609 мм Мощность двигателя, опция 1,5 hp Подробнее Запросить предложение Strung de banc combinat pentru strunjirea discurilor și a tamburilor de frână. Diametrul discului de frână 152–558 mm Diametrul tamburului de frână 152–609 mm Puterea motorului, opțional 1,5 hp Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/bl-series.html"><img alt="Hunter BL Series" decoding="async" src="assets/hunter/catalog-b3929801427358fc.jpg"/><h3>BL Series</h3></a></article></div>
+</section><section class="hunter-group" id="hunter-inspection">
+<div class="hunter-section-heading"><h2 data-ro="Verificarea vehiculelor" data-ru="Проверка автомобилей">Проверка автомобилей</h2><p data-ro="Sisteme automate pentru verificarea geometriei roților și a anvelopelor." data-ru="Автоматические системы проверки геометрии колёс и шин.">Автоматические системы проверки геометрии колёс и шин.</p></div>
+<div class="hunter-grid"><article class="hunter-card" data-page="44" id="hunter-model-quick-check-drive" data-search="Quick Check Drive® Система автоматической проверки автомобилей на проезде. Измеряет схождение и развал, строит 3D-модель протектора и фиксирует состояние кузова. Выявление потребности в регулировке по данным Hunter В 5 раз чаще Результаты замера протектора 3D Изображения каждого автомобиля 40+ Подробнее Запросить предложение Sistem de verificare automată a vehiculelor din mers. Măsoară convergența și căderea roților, generează un model 3D al profilului anvelopelor și documentează starea caroseriei. Identificarea necesității de reglare, conform Hunter De 5 ori mai frecvent Rezultatele măsurării profilului anvelopelor 3D Imagini pentru fiecare vehicul 40+ Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/quick-check-drive.html"><img alt="Hunter Quick Check Drive®" decoding="async" src="assets/hunter/catalog-2d2430b8305fb22a.jpg"/><h3>Quick Check Drive®</h3></a></article>
+<article class="hunter-card" data-page="46" id="hunter-model-quick-check-commercial" data-search="Quick Check® Commercial Проездная система автоматической проверки для дилеров грузовой техники, ремонтных мастерских и автопарков. Повышение топливной эффективности по данным Hunter 2% Увеличение срока службы шин по данным Hunter 20% Результаты замера протектора 3D Подробнее Запросить предложение Sistem de verificare automată din mers, destinat dealerilor de vehicule grele, atelierelor de reparații și flotelor. Îmbunătățirea eficienței consumului, conform Hunter 2% Creșterea duratei de viață a anvelopelor, conform Hunter 20% Rezultatele măsurării profilului anvelopelor 3D Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/quick-check-commercial.html"><img alt="Hunter Quick Check® Commercial" decoding="async" src="assets/hunter/catalog-edc0e7f7894a8dd5.jpg"/><h3>Quick Check® Commercial</h3></a></article></div>
+</section><section class="hunter-group" id="hunter-software">
+<div class="hunter-section-heading"><h2 data-ro="Software pentru service-uri" data-ru="Программы для СТО">Программы для СТО</h2><p data-ro="Date despre echipamente, rapoarte și rezultate ale verificărilor." data-ru="Данные об оборудовании, отчёты и результаты проверок.">Данные об оборудовании, отчёты и результаты проверок.</p></div>
+<div class="hunter-grid"><article class="hunter-card" data-page="48" id="hunter-model-hunternet" data-search="HunterNet® Онлайн-инструменты, которые связывают оборудование Hunter с рабочими процессами автосервиса и помогают показывать клиентам результаты диагностики. Показатели сервиса Мониторинг Общение с клиентами Цифровые результаты Ходовая часть Технические данные Подробнее Запросить предложение Instrumente online care conectează echipamentele Hunter la activitatea atelierului și ajută la prezentarea rezultatelor verificărilor clienților. Performanța atelierului Monitorizare Comunicarea cu clienții Rezultate digitale Trenul de rulare Date tehnice Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/hunternet.html"><img alt="Hunter HunterNet®" decoding="async" src="assets/hunter/catalog-de21b4491490847e.jpg"/><h3>HunterNet®</h3></a></article></div>
+</section>
+<section class="hunter-info">
+<div class="hunter-section-heading"><h2 data-ro="Despre Hunter și asistență" data-ru="О Hunter и поддержке">О Hunter и поддержке</h2></div>
+<details><summary data-ro="Despre producător" data-ru="О производителе">О производителе</summary><p data-ro="Lee Hunter, inclus ulterior în Automotive Hall of Fame, a fondat Hunter Engineering în 1946. Compania dezvoltă echipamente și tehnologii pentru întreținerea trenului de rulare al vehiculelor." data-ru="Ли Хантер, позднее включённый в Зал автомобильной славы, основал Hunter Engineering в 1946 году. Компания разрабатывает оборудование и технологии для обслуживания ходовой части автомобилей.">Ли Хантер, позднее включённый в Зал автомобильной славы, основал Hunter Engineering в 1946 году. Компания разрабатывает оборудование и технологии для обслуживания ходовой части автомобилей.</p><p data-ro="Inginerii Hunter dezvoltă sisteme mecanice și electronice, precum și software. Echipamentele sunt proiectate și asamblate în SUA. Compania proiectează și asamblează intern plăcile cu circuite imprimate." data-ru="Инженеры Hunter разрабатывают механические и электронные системы, а также программное обеспечение. Оборудование проектируют и собирают в США. Печатные платы компания разрабатывает и собирает на собственном производстве.">Инженеры Hunter разрабатывают механические и электронные системы, а также программное обеспечение. Оборудование проектируют и собирают в США. Печатные платы компания разрабатывает и собирает на собственном производстве.</p><p data-ro="Controlul calității acoperă proiectarea, dezvoltarea, aprovizionarea și producția. Asistența tehnică și instruirea personalului completează acest proces." data-ru="Контроль качества охватывает проектирование, разработку, поставки и производство. Обслуживание оборудования и обучение персонала дополняют этот процесс.">Контроль качества охватывает проектирование, разработку, поставки и производство. Обслуживание оборудования и обучение персонала дополняют этот процесс.</p></details><details><summary data-ro="Utilizare de către constructorii auto" data-ru="Применение у автопроизводителей">Применение у автопроизводителей</summary><p data-ro="Echipamentele Hunter sunt utilizate în uzine auto, centre de testare, puncte de control din fabrici, ateliere și laboratoare de inginerie." data-ru="Оборудование Hunter используется на заводах автопроизводителей, в испытательных центрах, на участках заводского контроля, в мастерских и инженерных лабораториях.">Оборудование Hunter используется на заводах автопроизводителей, в испытательных центрах, на участках заводского контроля, в мастерских и инженерных лабораториях.</p><p data-ro="Catalogul prezintă exemple de omologări de la constructorii auto pentru standurile HawkEye® Elite, mașinile de echilibrat Road Force® Elite, mașinile de montat anvelope Revolution™, elevatoarele tip foarfecă RX și platformele cu patru coloane. Alte exemple includ AutoComp Elite®, Quick Check®, Quick Tread® și WinAlign® HD. Omologarea depinde de marca vehiculului și de configurația echipamentului." data-ru="В каталоге приведены примеры одобрений автопроизводителей для стендов HawkEye® Elite, балансировочных станков Road Force® Elite, шиномонтажных станков Revolution™, ножничных подъёмников RX и четырёхстоечных платформ. В числе примеров также AutoComp Elite®, Quick Check®, Quick Tread® и WinAlign® HD. Одобрение зависит от марки автомобиля и конкретной конфигурации оборудования.">В каталоге приведены примеры одобрений автопроизводителей для стендов HawkEye® Elite, балансировочных станков Road Force® Elite, шиномонтажных станков Revolution™, ножничных подъёмников RX и четырёхстоечных платформ. В числе примеров также AutoComp Elite®, Quick Check®, Quick Tread® и WinAlign® HD. Одобрение зависит от марки автомобиля и конкретной конфигурации оборудования.</p></details><details><summary data-ro="Eficiență energetică și sustenabilitate" data-ru="Энергоэффективность и устойчивое развитие">Энергоэффективность и устойчивое развитие</summary><p data-ro="Hunter publică în catalog aceste cifre ca rezultate ale inițiativelor proprii. Geometria corectă ajută la reducerea consumului de combustibil și a uzurii anvelopelor. SmartWeight® reduce consumul de greutăți de echilibrare cu 30%. Montarea automată reduce riscul deteriorării anvelopelor, iar rectificarea discurilor de frână permite înlocuirea lor mai rară." data-ru="Hunter публикует эти показатели в каталоге как результаты собственных инициатив. Правильные углы установки колёс помогают снизить расход топлива и износ шин. SmartWeight® сокращает расход балансировочных грузиков на 30%. Автоматический шиномонтаж снижает вероятность повреждения шин, а проточка тормозных дисков помогает реже менять диски целиком.">Hunter публикует эти показатели в каталоге как результаты собственных инициатив. Правильные углы установки колёс помогают снизить расход топлива и износ шин. SmartWeight® сокращает расход балансировочных грузиков на 30%. Автоматический шиномонтаж снижает вероятность повреждения шин, а проточка тормозных дисков помогает реже менять диски целиком.</p><p data-ro="Reducerea uzurii anvelopelor scade cantitatea de deșeuri. Consumul mai mic de greutăți reduce volumul destinat eliminării și transportului. Rectificarea reduce numărul de discuri scoase din uz și economisește energia necesară turnării unora noi." data-ru="Снижение износа шин уменьшает количество отходов. Меньший расход грузиков сокращает объём их утилизации и перевозок. Проточка позволяет уменьшить количество списанных дисков и экономить энергию на отливке новых.">Снижение износа шин уменьшает количество отходов. Меньший расход грузиков сокращает объём их утилизации и перевозок. Проточка позволяет уменьшить количество списанных дисков и экономить энергию на отливке новых.</p><h3 data-ro="Energie" data-ru="Энергия">Энергия</h3><ul><li data-ro="Birourile folosesc senzori de prezență, iluminat LED și sisteme eficiente de încălzire, ventilație și climatizare." data-ru="В офисах используют датчики присутствия, светодиодное освещение и энергоэффективные системы отопления, вентиляции и кондиционирования.">В офисах используют датчики присутствия, светодиодное освещение и энергоэффективные системы отопления, вентиляции и кондиционирования.</li><li data-ro="Virtualizarea serverelor și a calculatoarelor a redus consumul cu 2,5 milioane kWh anual, iar convertizoarele de frecvență ale compresoarelor au redus consumul acestor instalații cu peste 20%." data-ru="Виртуализация серверов и рабочих компьютеров сократила энергопотребление на 2,5 млн кВт·ч в год, а частотные преобразователи компрессоров — более чем на 20% для этих установок.">Виртуализация серверов и рабочих компьютеров сократила энергопотребление на 2,5 млн кВт·ч в год, а частотные преобразователи компрессоров — более чем на 20% для этих установок.</li><li data-ro="Lămpile T5 au îmbunătățit calitatea și au mărit intensitatea iluminatului la posturile de lucru cu 60%. Încălzitoarele instantanee de apă au redus consumul de energie cu 45–60%." data-ru="Лампы T5 улучшили качество и повысили интенсивность освещения рабочих мест на 60%. Проточные нагреватели воды дали экономию энергии 45–60%.">Лампы T5 улучшили качество и повысили интенсивность освещения рабочих мест на 60%. Проточные нагреватели воды дали экономию энергии 45–60%.</li></ul><h3 data-ro="Apă" data-ru="Вода">Вода</h3><ul><li data-ro="Robinetele economice au redus consumul de apă cu peste 70%, iar toaletele cu spălare asistată de presiune cu peste 80%." data-ru="Экономичные краны уменьшили расход воды более чем на 70%, а унитазы с усиленным смывом — более чем на 80%.">Экономичные краны уменьшили расход воды более чем на 70%, а унитазы с усиленным смывом — более чем на 80%.</li><li data-ro="Senzorii de ploaie opresc irigarea după precipitații. Duzele mai mici, cu presiune mai mare, au redus consumul de apă la spălarea plăcilor electronice cu 57%." data-ru="Датчики дождя отключают полив после осадков. Форсунки меньшего размера и более высокого давления сократили расход воды на мойку печатных плат на 57%.">Датчики дождя отключают полив после осадков. Форсунки меньшего размера и более высокого давления сократили расход воды на мойку печатных плат на 57%.</li></ul><h3 data-ro="Materiale și deșeuri" data-ru="Материалы и отходы">Материалы и отходы</h3><ul><li data-ro="Trecerea la aplicația mobilă a redus imprimarea cu 55%, iar un proiect separat a redus imprimarea manualelor de utilizare cu 50%. Pentru documente a fost adoptat Microsoft® OneDrive." data-ru="Переход на мобильное приложение сократил печать на 55%, а отдельный проект — печать руководств по эксплуатации на 50%. Для работы с документами внедрили Microsoft® OneDrive.">Переход на мобильное приложение сократил печать на 55%, а отдельный проект — печать руководств по эксплуатации на 50%. Для работы с документами внедрили Microsoft® OneDrive.</li><li data-ro="Numărul documentelor tipărite expediate a scăzut cu 58%, iar numărul cutiilor cu 43%." data-ru="Количество отправляемых бумажных документов уменьшилось на 58%, а количество коробок — на 43%.">Количество отправляемых бумажных документов уменьшилось на 58%, а количество коробок — на 43%.</li><li data-ro="Colectarea comună a materialelor reciclabile a redus deșeurile de birou cu 43%. Hârtia, cartonul și echipamentele electronice scoase din uz sunt trimise la reciclare." data-ru="Общий сбор вторсырья сократил офисные отходы на 43%. На переработку передают бумагу, картон и списанную электронику.">Общий сбор вторсырья сократил офисные отходы на 43%. На переработку передают бумагу, картон и списанную электронику.</li></ul><a data-ro="Raportul Hunter privind sustenabilitatea" data-ru="Отчёт Hunter об устойчивом развитии" href="https://www.hunter.com/en-int/about-us/sustainability/">Отчёт Hunter об устойчивом развитии</a></details><details><summary data-ro="Garanție, piese de schimb și instruire" data-ru="Гарантия, запчасти и обучение">Гарантия, запчасти и обучение</summary><p data-ro="Hunter Engineering Company oferă o garanție de trei ani pentru piesele de schimb ale echipamentelor noi. Se aplică excepții. Condițiile producătorului descriu integral garanția." data-ru="Hunter Engineering Company предоставляет трёхлетнюю гарантию на запасные части для нового оборудования. Действуют исключения. Полный объём гарантии указан в условиях производителя.">Hunter Engineering Company предоставляет трёхлетнюю гарантию на запасные части для нового оборудования. Действуют исключения. Полный объём гарантии указан в условиях производителя.</p><p data-ro="Pentru întrebări despre echipamente, piese de schimb și accesorii, Hunter recomandă contactarea distribuitorului local. Hunter Learning Channel publică videoclipuri despre utilizarea echipamentelor, soluții uzuale și etapele de lucru. Materialele video beneficiază de opțiunile lingvistice YouTube." data-ru="По вопросам оборудования, запчастей и принадлежностей Hunter рекомендует обращаться к местному дистрибьютору. Hunter Learning Channel публикует видео о применении оборудования, типовых решениях и порядке выполнения работ. Видеоматериалы доступны с языковой поддержкой YouTube.">По вопросам оборудования, запчастей и принадлежностей Hunter рекомендует обращаться к местному дистрибьютору. Hunter Learning Channel публикует видео о применении оборудования, типовых решениях и порядке выполнения работ. Видеоматериалы доступны с языковой поддержкой YouTube.</p><p data-ro="Catalogul include și mărturii ale clienților despre implementarea echipamentelor Hunter în service-uri auto." data-ru="В каталоге также представлены отзывы клиентов о внедрении оборудования Hunter в автосервисах.">В каталоге также представлены отзывы клиентов о внедрении оборудования Hunter в автосервисах.</p><a data-ro="Condițiile garanției Hunter" data-ru="Условия гарантии Hunter" href="https://www.hunter.com/en-int/warranty">Условия гарантии Hunter</a></details>
+</section>
+<section class="hunter-group hunter-legacy-product" id="hunter-legacy"><h2 data-ro="Modele din generația anterioară" data-ru="Модели предыдущего поколения">Модели предыдущего поколения</h2><div class="hunter-grid"><article class="hunter-card" data-model-codes="" id="hunter-model-road-force-elite" data-search="Модель предыдущего поколения Hunter Road Force® Elite (RFE) Предыдущее поколение диагностического балансировочного стенда Hunter с нагрузочным роликом, автоматическим измерением параметров диска и подбором взаимного положения шины и диска. Ширина диска 38–521 мм Стандартный диапазон диаметров диска 254–762 мм Диапазон легкосплавных дисков ALU 356–1 118 мм Подробнее Запросить предложение Detalii Solicită o ofertă"><a class="hunter-model-tile" href="hunter/road-force-elite.html"><img alt="Road Force Elite с дополнительными опциями" loading="lazy" src="assets/hunter/brochures/photo-89a7801e65d9bfff.webp"/><h3>Hunter Road Force® Elite (RFE)</h3></a></article></div></section></div>
+</main>
+<footer class="hunter-footer"><div class="container"><a href="index.html">GarageTech Moldova</a><span data-ro="Sursa: catalogul Hunter UH08149-05, 04/2025" data-ru="Источник: каталог Hunter UH08149-05, 04/2025">Источник: каталог Hunter UH08149-05, 04/2025</span></div></footer>
+<script src="assets/site-config.js"></script><script src="assets/app.js"></script>
+<script src="assets/hunter-catalog.js"></script>
+<script defer="True" src="assets/analytics.js"></script><aside aria-label="Contacts" class="gt-contact-strip"><div class="gt-company-contact"><strong>&quot;Protrack&quot; SRL</strong><a href="tel:+37378222266">Телефон: +373 78 2222 66</a><a href="mailto:logistic.protrack@gmail.com">Почта: logistic.protrack@gmail.com</a><a href="https://wa.me/37378222266" target="_blank" rel="noopener noreferrer">WhatsApp</a><span>Mun. Chisinau, s. Stauceni, str. A. Mateevici 99/A</span></div></aside>
+</body>
+</html>

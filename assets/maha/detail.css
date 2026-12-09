@@ -1,0 +1,35 @@
+.maha-detail-page { min-height: 100vh; background: #f2f5f8; }
+.maha-detail-top { color: white; background: #111c2c; padding-block: 16px; }
+.maha-detail-top .container { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.maha-detail-top .brand-mark { flex: none; }
+.maha-detail-top a:last-child { color: #ffd166; font-weight: 650; }
+.maha-detail-main { padding-block: 21px 54px; }
+.maha-detail-breadcrumbs { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin-bottom: 14px; color: #435773; font-size: .92rem; }
+.maha-detail-breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
+.maha-detail-breadcrumbs > :last-child { font-weight: 650; }
+.maha-detail-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px, 6vw, 65px); padding: clamp(16px, 3vw, 28px); background: white; border: 1px solid #d6e1ec; border-radius: 17px; }
+.maha-detail-intro figure { display: grid; place-items: center; margin: 0; border-radius: 12px; overflow: hidden; }
+.maha-detail-intro img { width: 100%; height: clamp(230px, 34vw, 400px); object-fit: contain; display: block; }
+.maha-detail-intro figcaption { font-size: .85rem; color: #4b6079; margin-top: 5px; }
+.maha-detail-intro h1 { font-size: clamp(1.7rem, 4.5vw, 3.3rem); line-height: 1.13; margin: 0; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.maha-detail-code { color: #435773; margin: 6px 0 13px; font-weight: 650; }
+.maha-detail-summary { font-size: 1.04rem; color: #263951; margin: 0 0 16px; }
+.maha-detail-intro .btn { box-shadow: none; }
+.maha-detail-content { display: grid; grid-template-columns: 1.12fr 1fr; align-items: start; gap: 16px; margin-top: 17px; }
+.maha-detail-content > section { min-width: 0; padding: clamp(14px, 3vw, 24px); background: white; border: 1px solid #d6e1ec; border-radius: 15px; }
+.maha-detail-content h2 { margin: 0 0 11px; font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.2; }
+.maha-detail-content h3 { margin: 15px 0 7px; font-size: 1.08rem; }
+.maha-detail-content ul { margin: 6px 0; padding-left: 19px; }
+.maha-detail-content li { margin: 0 0 7px; color: #31445b; }
+.maha-detail-content p { color: #31445b; margin: 6px 0; overflow-wrap: anywhere; }
+.maha-detail-specs { margin: 0; }
+.maha-detail-specs > div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 10px; border-bottom: 1px solid #e5ebf1; padding: 7px 0; }
+.maha-detail-specs dt { color: #374b65; overflow-wrap: anywhere; }
+.maha-detail-specs dd { margin: 0; text-align: right; font-weight: 660; overflow-wrap: anywhere; }
+.maha-detail-note { border-left: 3px solid #de9926; background: #fff8e8; padding: 8px 11px; margin-top: 14px !important; }
+.maha-detail-bottom { margin-top: 16px; font-weight: 650; color: #294d76; }
+.maha-detail-page :focus-visible { outline: 3px solid #2d618f; outline-offset: 2px; }
+@media (max-width: 730px) {
+  .maha-detail-intro, .maha-detail-content { grid-template-columns: 1fr; }
+  .maha-detail-intro img { height: 230px; }
+}
